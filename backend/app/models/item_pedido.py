@@ -23,3 +23,6 @@ class ItemPedido(Base):
     __table_args__ = (
         PrimaryKeyConstraint("id_pedido", "id_item"),
     )
+
+    produto: Mapped["Produto"] = relationship("Produto", back_populates="itens_pedido")
+    pedido: Mapped["Pedido"] = relationship("Pedido", back_populates="itens_pedido")
